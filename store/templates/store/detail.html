@@ -1,0 +1,52 @@
+{% extends 'store/base.html' %}
+
+{% block content %}
+<div class="detail-container glass-panel fade-in-up">
+    <div class="detail-wrapper">
+        <div class="detail-image-box">
+            {% if book.cover_image_url %}
+            <img src="{{ book.cover_image_url }}" alt="{{ book.title }}" class="detail-cover">
+            {% else %}
+            <div class="detail-cover-placeholder"><span>{{ book.title|slice:":1" }}</span></div>
+            {% endif %}
+        </div>
+        
+        <div class="detail-info">
+            <span class="book-category tag">{{ book.category.name }}</span>
+            <h1 class="detail-title">{{ book.title }}</h1>
+            <h3 class="detail-author">by {{ book.author }}</h3>
+            
+            <div class="price-stock">
+                <span class="detail-price">₹{{ book.price }}</span>
+                {% if book.stock > 0 %}
+                <span class="stock-badge in-stock">In Stock ({{ book.stock }})</span>
+                {% else %}
+                <span class="stock-badge out-of-stock">Out of Stock</span>
+                {% endif %}
+            </div>
+            
+            <div class="detail-description">
+                <p>{{ book.description|linebreaksbr }}</p>
+            </div>
+            
+            {% if book.ai_summary %}
+            <div class="ai-summary glass-panel" style="margin-bottom: 30px; padding: 20px; border-left: 4px solid var(--secondary);">
+                <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 10px; color: var(--secondary); font-weight: 600;">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20 M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                    AI Summarization
+                </div>
+                <p style="font-size: 0.95rem; color: #cbd5e1; line-height: 1.6; font-style: italic;">
+                    {{ book.ai_summary }}
+                </p>
+            </div>
+            {% endif %}
+            
+            <div class="action-box">
+                <a href="{% url 'store:add_to_cart' book.id %}" class="btn btn-primary btn-large glow-effect" {% if book.stock <= 0 %}style="pointer-events:none;opacity:0.5;"{% endif %}>
+                    Add to Cart
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
